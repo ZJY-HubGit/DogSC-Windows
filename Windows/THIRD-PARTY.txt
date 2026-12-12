@@ -1,0 +1,26 @@
+DogSC for Windows is an unofficial Windows port based on the DogSC v0.2.1 release.
+Original project, icon and project format: https://github.com/laogou717/dogsc/tree/cac5ae55c34ea95197b2edba17fd0173bd688910
+The main Windows application and the original macOS code use MIT. The separate USB bridge uses GPL-3.0-only.
+The upstream MIT license is in upstream/LICENSE (Licenses/DogSC-MIT.txt in the distribution).
+The source repository and public starter ZIP include notices and selected resources. Start-DogSC.cmd prepares the full runtime on the user's machine.
+The vector shapes in the interface are derived from the pinned upstream AppLineIcon.swift.
+The public ZIP downloads three unmodified Alibaba PuHuiTi OTF files from the pinned macOS source snapshot. The font notice accompanies the typefaces in the prepared fonts directory.
+
+FFmpeg and ffprobe are separate, unmodified Windows x64 GPL executables from the yt-dlp.FFmpeg WinGet distribution.
+Build: N-125875-g5d4d3bdc61-20260731, --enable-gpl --enable-version3.
+Upstream code: https://github.com/FFmpeg/FFmpeg/tree/5d4d3bdc61
+Windows build and matching recipe tag: https://github.com/yt-dlp/FFmpeg-Builds/releases/tag/autobuild-2026-07-31-16-16
+Run ffmpeg.exe -buildconf for the bundled build options. Its license is in FFmpeg-GPL.txt.
+
+The Rive WebAssembly runtime and JavaScript loader are @rive-app/canvas-advanced 2.40.1.
+https://www.npmjs.com/package/@rive-app/canvas-advanced/v/2.40.1
+https://github.com/rive-app/rive-wasm
+The Rive runtime's MIT license is included in motion-runtime/LICENSE.
+
+Offline transcription uses whisper.cpp v1.8.2 and the OpenAI Whisper tiny multilingual model quantized to Q5_1. Provenance and license texts are included in whisper-runtime.
+
+The optional USB recorder runs a separate DogSC.AppleBridge process. Its native libraries and driver manager are from the unmodified iPhoneMirror v1.8.3 Windows x64 release (GPL-3.0-only and component licenses).
+Corresponding source: https://github.com/RayrenSX/iPhoneMirror/tree/v1.8.3
+Release: https://github.com/RayrenSX/iPhoneMirror/releases/tag/v1.8.3
+Official portable ZIP SHA256: 97c5ded39a9437069cb24fd4ee59fe9775c1ebcf2700e3fd6305c9e424396bf0
+The bridge sources are included in ios-runtime/BridgeSource. License, driver documentation and upstream component notices are in ios-runtime. Apple software is obtained from Apple by the end user.
