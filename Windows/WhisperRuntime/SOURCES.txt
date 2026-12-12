@@ -1,0 +1,15 @@
+Whisper.cpp 1.8.2 x64 CPU
+https://github.com/ggml-org/whisper.cpp/releases/tag/v1.8.2
+whisper-bin-x64.zip SHA-256 b1514ebc099765e39fa37eb780b92a140a94c86bb0b3b3d98226b38825979732
+See LICENSE-whisper.cpp.txt.
+
+Multilingual OpenAI Whisper tiny, converted by ggerganov to GGML Q5_1
+https://huggingface.co/ggerganov/whisper.cpp/blob/main/ggml-tiny-q5_1.bin
+ggml-tiny-q5_1.bin SHA-256 818710568da3ca15689e31a743197b520007872ff9576237bda97bd1b469c3d7
+See LICENSE-model.txt.
+
+Microsoft Visual C++ v14 Redistributable x64
+The public starter ZIP uses the system-installed Microsoft x64 redistributable.
+The original offline reference build used version 14.51.36247 with app-local MSVCP140.dll, VCOMP140.dll, VCRUNTIME140.dll and VCRUNTIME140_1.dll.
+From the Microsoft-signed x64 Redistributable minimum-runtime package.
+https://learn.microsoft.com/cpp/windows/redistributing-visual-cpp-files

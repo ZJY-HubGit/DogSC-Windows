@@ -1,0 +1,9 @@
+DogSC v0.2.1 Windows x64 · 首次启动
+
+解压全部文件到一个可写的文件夹，然后双击 Start-DogSC.cmd。首次运行需联网下载超过 500 MB 的录屏、离线字幕、USB 录制和字体组件，建议留出 1.5 GB 可用磁盘空间。完成后程序会自动打开，今后可离线双击 DogSC.exe。遇到下载中断可再次运行 Start-DogSC.cmd，程序会复用已经下载且校验通过的文件。
+
+Windows 需要 .NET Framework 4.8 和 Microsoft Visual C++ v14 x64 Redistributable。若启动脚本提示缺少微软运行库，请到微软官方页面 https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist 下载并安装 x64 版本，然后再双击 Start-DogSC.cmd。USB 录制还需要 Apple 设备支持和相应驱动，可在应用内打开驱动管理器。
+
+当前发布的 EXE 未作代码签名。Windows 11 开启「智能应用控制」时可能阻止启动，公司或学校管理的设备也可能限制运行。若系统提示「应用程序控制策略已阻止此文件」，个人设备可等待提供受信任签名的版本，受管设备可联系管理员核准。可以用 Release 中的 SHA256SUMS.txt 核对下载包。
+
+第三方运行时由首次启动脚本在本机还原并验证 SHA-256。发布 ZIP 随附 Rive 运行时及其 MIT 许可证。USB 桥接程序的 GPLv3 许可证、对应源代码和编译脚本位于 ios-runtime。录屏与字幕组件、字体分别适用各自的许可证。微软运行库由系统提供。字体使用 DogSC v0.2.1 上游固定版本，阿里巴巴的原始下载地址和法律声明见 upstream/Resources/Fonts。

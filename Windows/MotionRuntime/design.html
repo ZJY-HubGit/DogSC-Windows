@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="dogsc-duration" content="3">
+<style>*{box-sizing:border-box}html,body,canvas{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}canvas{display:block}</style>
+<canvas></canvas>
+<script>
+const canvas=document.querySelector("canvas"), ctx=canvas.getContext("2d");
+let shapes=[];
+const unit=v=>Math.max(0,Math.min(1,v));
+const num=(v,d)=>Number.isFinite(+v)?+v:d;
+window.dogsc={
+  params(p){shapes=Array.isArray(p.elements)?p.elements.slice(0,96):[]},
+  seek(t){
+    canvas.width=innerWidth;canvas.height=innerHeight;
+    const w=canvas.width,h=canvas.height;
+    for(const s of shapes){
+      const start=num(s.start,0),end=num(s.end,3);
+      if(t<start||t>=end)continue;
+      const u=unit((t-start)/Math.max(.001,end-start)),ease=u*u*(3-2*u);
+      const x0=num(s.x,.5),y0=num(s.y,.5),x=(x0+(num(s.toX,x0)-x0)*ease)*w,y=(y0+(num(s.toY,y0)-y0)*ease)*h;
+      const fade=Math.min(.24,(end-start)/4),alpha=Math.min(1,(t-start)/fade,(end-t)/fade);
+      ctx.save();ctx.translate(x,y);ctx.rotate(num(s.rotation,0)*Math.PI/180*ease);ctx.globalAlpha=alpha;
+      ctx.fillStyle=/^#[a-f\d]{6}$/i.test(s.color)?s.color:"#ffffff";
+      const width=Math.max(1,num(s.width,.5)*w),height=Math.max(1,num(s.height,.12)*h);
+      if(s.kind==="rect"){ctx.beginPath();ctx.roundRect(-width/2,-height/2,width,height,Math.min(width,height)*.12);ctx.fill()}
+      else if(s.kind==="ellipse"){ctx.beginPath();ctx.ellipse(0,0,width/2,height/2,0,0,Math.PI*2);ctx.fill()}
+      else{ctx.font="600 "+Math.max(8,num(s.size,.09)*h)+"px 'Microsoft YaHei UI',sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(String(s.text||""),0,0,width)}
+      ctx.restore();
+    }
+  }
+};
+</script></html>
